@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MotoLink - On-demand motorbike taxi & services platform">
+    <meta name="theme-color" content="#3B82F6">
+    
+    <title>MotoLink - On-demand Motorbike Services</title>
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk1vdG9MaW5rIiwKICAic2hvcnRfbmFtZSI6ICJNb3RvTGluayIsCiAgImRlc2NyaXB0aW9uIjogIk9uLWRlbWFuZCBtb3RvcmJpa2UgdGF4aSAmIHNlcnZpY2VzIHBsYXRmb3JtIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJ0aGVtZV9jb2xvciI6ICIjM0I4MkY2IiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkZGRkZGIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaWNvbi0xOTJ4MTkyLnBuZyIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICJpY29uLTUxMng1MTIucG5nIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICB9CiAgXQp9">
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mapbox-gl@2.13.0/dist/mapbox-gl.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    
+    <!-- App Styles -->
+    <style id="app-style">
+        :root {
+            --primary-color: #3B82F6;
+            --secondary-color: #10B981;
+            --accent-color: #F59E0B;
+            --danger-color: #EF4444;
+            --dark-color: #1F2937;
+            --light-color: #F3F4F6;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .dark {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+        }
+        
+        .dark .bg-white {
+            background-color: #374151 !important;
+        }
+        
+        .dark .text-gray-800 {
+            color: #F3F4F6 !important;
+        }
+        
+        .dark .text-gray-600 {
+            color: #D1D5DB !important;
+        }
+        
+        .dark .border-gray-200 {
+            border-color: #4B5563 !important;
+        }
+        
+        .dark .shadow-md, .dark .shadow-lg {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2) !important;
+        }
+        
+        /* Animation utilities */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Map container */
+        #map {
+            height: 100%;
+            width: 100%;
+            border-radius: 0.5rem;
+        }
+        
+        /* Loader */
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-top: -20px;
+            margin-left: -20px;
+            z-index: 999;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Driver card */
+        .driver-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .driver-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Pricing card */
+        .price-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .price-card:hover {
+            transform: scale(1.02);
+            z-index: 1;
+        }
+        
+        .price-card.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3), 0 4px 6px -2px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Nav menu animation */
+        .nav-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+        
+        .nav-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Bottom sheet */
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            z-index: 50;
+            transition: transform 0.3s ease-out;
+            transform: translateY(100%);
+            box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+        
+        .dark .bottom-sheet {
+            background: #374151;
+        }
+        
+        /* Custom switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Splash screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--primary-color);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .splash-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(0.95); }
+        }
+        
+        /* SOS button */
+        .sos-button {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--danger-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.5);
+            z-index: 40;
+            transition: all 0.3s ease;
+        }
+        
+        .sos-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 5px rgba(239, 68, 68, 0.5);
+        }
+        
+        /* Rating stars */
+        .rating-stars i {
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .rating-stars i.active {
+            color: #F59E0B;
+        }
+        
+        /* Ride type selector */
+        .ride-type {
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        
+        .ride-type.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            max-width: 350px;
+            animation: slideIn 0.3s ease forwards;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .toast.info {
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Driver location pulse */
+        .driver-marker {
+            position: relative;
+        }
+        
+        .driver-marker:before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(59, 130, 246, 0.3);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-ring 2s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 1; }
+            70% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+        }
+        
+        /* Responsive tweaks */
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .bottom-sheet {
+                border-top-left-radius: 15px;
+                border-top-right-radius: 15px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                max-width: 100%;
+            }
+        }
+
+        /* Hide splash after loading */
+        .splash-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Chat interface */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+        }
+
+        .chat-message.outgoing {
+            align-self: flex-end;
+            background-color: #3B82F6;
+            color: white;
+            border-radius: 1rem 1rem 0 1rem;
+        }
+
+        .chat-message.incoming {
+            align-self: flex-start;
+            background-color: #E5E7EB;
+            color: #1F2937;
+            border-radius: 1rem 1rem 1rem 0;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #E5E7EB;
+            background-color: white;
+        }
+
+        .dark .chat-input {
+            background-color: #374151;
+            border-top-color: #4B5563;
+        }
+
+        .dark .chat-message.incoming {
+            background-color: #4B5563;
+            color: #F3F4F6;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .dark .modal-content {
+            background-color: #374151;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            height: 4px;
+            background-color: #E5E7EB;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* Admin dashboard */
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Driver performance chart container */
+        .chart-container {
+            height: 250px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Splash Screen -->
+    <div class="splash-screen">
+        <div class="splash-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+        </div>
+        <h1 class="text-2xl font-bold mb-2">MotoLink</h1>
+        <p class="text-sm opacity-75">On-demand motorbike services</p>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md">
+            <div class="text-center mb-6">
+                <div class="inline-block p-3 rounded-full bg-blue-100 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-800">Welcome to MotoLink</h1>
+                <p class="text-gray-600 mt-1">Login to continue</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <div class="flex">
+                        <span class="inline-flex items-center px-3 text-gray-500 bg-gray-100 rounded-l-md border border-r-0 border-gray-300">
+                            +254
+                        </span>
+                        <input type="tel" id="phone" class="flex-1 block w-full rounded-r-md border-gray-300 border p-2 focus:ring-blue-500 focus:border-blue-500" placeholder="712345678">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="role" class="block text-sm font-medium text-gray-700 mb-1">I am a</label>
+                    <select id="role" class="block w-full rounded-md border-gray-300 border p-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="rider">Rider</option>
+                        <option value="driver">Driver</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <div id="otp-container" class="hidden">
+                    <label for="otp" class="block text-sm font-medium text-gray-700 mb-1">OTP Code</label>
+                    <div class="flex gap-2">
+                        <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center text-xl border-gray-300 rounded-md border focus:ring-blue-500 focus:border-blue-500">
+                        <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center text-xl border-gray-300 rounded-md border focus:ring-blue-500 focus:border-blue-500">
+                        <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center text-xl border-gray-300 rounded-md border focus:ring-blue-500 focus:border-blue-500">
+                        <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center text-xl border-gray-300 rounded-md border focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">Enter the code sent to your phone</p>
+                </div>
+
+                <button id="request-otp-btn" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Request OTP
+                </button>
+                
+                <button id="verify-otp-btn" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
+                    Verify & Login
+                </button>
+            </div>
+
+            <div class="mt-6">
+                <p class="text-center text-sm text-gray-600">
+                    By continuing, you agree to our <a href="javascript:void(0)" class="text-blue-600 hover:text-blue-500">Terms of Service</a> and <a href="javascript:void(0)" class="text-blue-600 hover:text-blue-500">Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rider Portal -->
+    <div id="rider-portal" class="hidden">
+        <!-- Top Navigation -->
+        <div class="bg-white shadow-md py-3 px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <button id="rider-menu-toggle" class="mr-3">
+                    <i class="fas fa-bars text-gray-600 text-xl"></i>
+                </button>
+                <h1 class="font-bold text-lg">MotoLink</h1>
+            </div>
+            <div class="flex items-center">
+                <button id="rider-profile-btn" class="rounded-full w-8 h-8 bg-gray-200 flex items-center justify-center">
+                    <i class="fas fa-user text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Side Navigation Menu -->
+        <div id="rider-nav-menu" class="nav-menu fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center">
+                    <div class="mr-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-user text-blue-500"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">John Doe</h3>
+                        <p class="text-sm text-gray-500">+254712345678</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-home w-6 text-gray-500"></i>
+                            <span class="ml-2">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-history w-6 text-gray-500"></i>
+                            <span class="ml-2">Ride History</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-wallet w-6 text-gray-500"></i>
+                            <span class="ml-2">Wallet</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-map-marker-alt w-6 text-gray-500"></i>
+                            <span class="ml-2">Saved Places</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-user-friends w-6 text-gray-500"></i>
+                            <span class="ml-2">Refer a Friend</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-cog w-6 text-gray-500"></i>
+                            <span class="ml-2">Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-headset w-6 text-gray-500"></i>
+                            <span class="ml-2">Support</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="border-t border-gray-200 p-4">
+                <button id="rider-logout-btn" class="flex items-center text-red-500 p-2 rounded-lg hover:bg-red-50 w-full">
+                    <i class="fas fa-sign-out-alt w-6"></i>
+                    <span class="ml-2">Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Map container -->
+        <div id="rider-map-container" class="h-[calc(100vh-120px)]">
+            <div id="rider-map" class="w-full h-full"></div>
+        </div>
+
+        <!-- Bottom sheet for booking -->
+        <div id="rider-booking-sheet" class="bottom-sheet active">
+            <div class="p-4">
+                <div class="w-16 h-1 bg-gray-300 rounded-full mx-auto mb-4"></div>
+                
+                <div id="destination-search" class="mb-4">
+                    <div class="flex items-center p-3 bg-gray-100 rounded-lg mb-3">
+                        <div class="mr-3">
+                            <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                            <div class="w-0.5 h-10 bg-gray-300 mx-auto my-1"></div>
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="mb-2">
+                                <input type="text" placeholder="Your location" class="w-full p-2 border-0 bg-transparent focus:outline-none text-sm" value="Current Location">
+                            </div>
+                            <div>
+                                <input type="text" id="destination-input" placeholder="Where to?" class="w-full p-2 border-0 bg-transparent focus:outline-none text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="saved-places" class="mb-4">
+                    <h3 class="text-sm font-medium mb-2">Saved Places</h3>
+                    <div class="flex space-x-3 overflow-x-auto pb-2">
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-home text-blue-500"></i>
+                            </div>
+                            <span class="text-xs mt-1">Home</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-briefcase text-blue-500"></i>
+                            </div>
+                            <span class="text-xs mt-1">Work</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-utensils text-blue-500"></i>
+                            </div>
+                            <span class="text-xs mt-1">Restaurant</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shopping-bag text-blue-500"></i>
+                            </div>
+                            <span class="text-xs mt-1">Mall</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="ride-types" class="hidden">
+                    <h3 class="text-sm font-medium mb-2">Select Ride Type</h3>
+                    <div class="space-y-3">
+                        <div class="ride-type flex items-center justify-between p-3 rounded-lg border border-gray-200 selected">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-motorcycle text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Standard</h4>
+                                    <p class="text-xs text-gray-500">Regular motorbike ride</p>
+                                </div>
+                            </div>
+                            <div class="font-medium">KES 150</div>
+                        </div>
+                        
+                        <div class="ride-type flex items-center justify-between p-3 rounded-lg border border-gray-200">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-box text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Parcel</h4>
+                                    <p class="text-xs text-gray-500">Package delivery</p>
+                                </div>
+                            </div>
+                            <div class="font-medium">KES 200</div>
+                        </div>
+                        
+                        <div class="ride-type flex items-center justify-between p-3 rounded-lg border border-gray-200">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-hamburger text-blue-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Food</h4>
+                                    <p class="text-xs text-gray-500">Food delivery</p>
+                                </div>
+                            </div>
+                            <div class="font-medium">KES 180</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button id="request-ride-btn" class="w-full bg-blue-500 text-white rounded-lg py-3 font-medium">Request Ride</button>
+                    </div>
+                </div>
+                
+                <div id="finding-drivers" class="text-center py-6 hidden">
+                    <div class="loader mx-auto mb-4"></div>
+                    <h3 class="font-medium text-lg mb-2">Finding drivers near you...</h3>
+                    <p class="text-sm text-gray-500">This may take a moment</p>
+                    <button class="mt-4 text-blue-500">Cancel</button>
+                </div>
+                
+                <div id="driver-found" class="hidden">
+                    <div class="bg-green-50 border border-green-100 rounded-lg p-3 mb-4">
+                        <div class="flex items-center justify-between">
+                            <div class="text-green-800 font-medium">Driver found!</div>
+                            <div class="text-green-800">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="text-sm text-green-700">
+                            <span>Samuel will arrive in 3 minutes</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center mb-4">
+                        <div class="mr-3">
+                            <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden">
+                                <img src="https://cdn.pixabay.com/photo/2016/11/18/23/38/child-1837375_1280.png" alt="Driver" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">Samuel Mwangi</h4>
+                            <div class="flex items-center">
+                                <div class="rating-stars text-yellow-400 text-xs">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 ml-1">4.8 (512 trips)</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-phone text-blue-500"></i>
+                            </button>
+                            <button id="chat-with-driver-btn" class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-comment text-blue-500"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-lg p-3 mb-4">
+                        <div class="flex items-center mb-2">
+                            <div class="mr-3">
+                                <i class="fas fa-motorcycle text-gray-600"></i>
+                            </div>
+                            <div class="text-sm">
+                                <span class="font-medium">Honda CG 125</span>
+                                <span class="text-gray-500 ml-2">KCB 123X</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="mr-3">
+                                <i class="fas fa-shield-alt text-gray-600"></i>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                Verified driver, helmet provided
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-b border-gray-200 py-3 mb-4">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <div class="text-sm text-gray-500">Estimated fare</div>
+                                <div class="font-medium text-lg">KES 150</div>
+                            </div>
+                            <div>
+                                <span class="bg-blue-100 text-blue-600 text-xs font-medium px-2 py-1 rounded">M-Pesa</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button id="cancel-ride-btn" class="flex-1 border border-red-500 text-red-500 rounded-lg py-2 font-medium">
+                            Cancel Ride
+                        </button>
+                        <button class="flex-1 bg-blue-500 text-white rounded-lg py-2 font-medium">
+                            Track Ride
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOS Button -->
+        <button id="rider-sos-btn" class="sos-button hidden">
+            <i class="fas fa-exclamation-triangle text-xl"></i>
+        </button>
+
+        <!-- Chat Modal -->
+        <div id="chat-modal" class="modal">
+            <div class="modal-content w-full max-w-md h-[500px] flex flex-col">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-3 mb-3">
+                    <h2 class="text-lg font-semibold">Chat with Samuel</h2>
+                    <button id="close-chat-btn" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-messages">
+                        <div class="chat-message incoming p-3">
+                            <p>Hello! I'm on my way to pick you up.</p>
+                            <span class="text-xs opacity-70 block mt-1">10:30 AM</span>
+                        </div>
+                        <div class="chat-message outgoing p-3">
+                            <p>Great! I'm waiting near the main entrance.</p>
+                            <span class="text-xs opacity-70 block mt-1">10:31 AM</span>
+                        </div>
+                        <div class="chat-message incoming p-3">
+                            <p>I should be there in about 2 minutes.</p>
+                            <span class="text-xs opacity-70 block mt-1">10:32 AM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <div class="flex">
+                            <input type="text" class="flex-1 border border-gray-300 rounded-l-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Type a message...">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-r-lg">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel Ride Modal -->
+        <div id="cancel-ride-modal" class="modal">
+            <div class="modal-content max-w-sm">
+                <div class="text-center mb-4">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-times-circle text-red-500 text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold">Cancel Ride?</h3>
+                    <p class="text-sm text-gray-500 mt-1">Your driver is already on the way to pick you up.</p>
+                </div>
+                
+                <div class="mb-4">
+                    <p class="text-sm font-medium mb-2">Reason for cancellation:</p>
+                    <select class="w-full border border-gray-300 rounded-md p-2">
+                        <option>Change of plans</option>
+                        <option>Wait time too long</option>
+                        <option>Driver is taking too long</option>
+                        <option>Incorrect pickup location</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button id="cancel-ride-back-btn" class="flex-1 border border-gray-300 rounded-lg py-2 font-medium">
+                        Back
+                    </button>
+                    <button id="confirm-cancel-ride-btn" class="flex-1 bg-red-500 text-white rounded-lg py-2 font-medium">
+                        Confirm Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Driver Portal -->
+    <div id="driver-portal" class="hidden">
+        <!-- Top Navigation -->
+        <div class="bg-white shadow-md py-3 px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <button id="driver-menu-toggle" class="mr-3">
+                    <i class="fas fa-bars text-gray-600 text-xl"></i>
+                </button>
+                <h1 class="font-bold text-lg">MotoLink Driver</h1>
+            </div>
+            <div class="flex items-center">
+                <div class="mr-3">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="driver-online-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <button id="driver-profile-btn" class="rounded-full w-8 h-8 bg-gray-200 flex items-center justify-center">
+                    <i class="fas fa-user text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Side Navigation Menu -->
+        <div id="driver-nav-menu" class="nav-menu fixed top-0 left-0 h-full w-64 bg-white shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="p-4 border-b border-gray-200">
+                <div class="flex items-center">
+                    <div class="mr-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-user text-blue-500"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Samuel Mwangi</h3>
+                        <p class="text-sm text-gray-500">+254712345678</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-home w-6 text-gray-500"></i>
+                            <span class="ml-2">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-chart-line w-6 text-gray-500"></i>
+                            <span class="ml-2">Earnings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-history w-6 text-gray-500"></i>
+                            <span class="ml-2">Trip History</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-wallet w-6 text-gray-500"></i>
+                            <span class="ml-2">Wallet</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-star w-6 text-gray-500"></i>
+                            <span class="ml-2">Ratings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-motorcycle w-6 text-gray-500"></i>
+                            <span class="ml-2">Vehicle Details</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-cog w-6 text-gray-500"></i>
+                            <span class="ml-2">Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" class="flex items-center p-2 rounded-lg hover:bg-gray-100">
+                            <i class="fas fa-headset w-6 text-gray-500"></i>
+                            <span class="ml-2">Support</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="border-t border-gray-200 p-4">
+                <button id="driver-logout-btn" class="flex items-center text-red-500 p-2 rounded-lg hover:bg-red-50 w-full">
+                    <i class="fas fa-sign-out-alt w-6"></i>
+                    <span class="ml-2">Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Map container -->
+        <div id="driver-map-container" class="h-[calc(100vh-120px)]">
+            <div id="driver-map" class="w-full h-full"></div>
+        </div>
+
+        <!-- Status Card -->
+        <div id="driver-offline-card" class="bg-white rounded-lg shadow-md p-4 mx-4 absolute bottom-4 left-0 right-0">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-power-off text-red-500 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-medium mb-2">You are offline</h3>
+                <p class="text-sm text-gray-500 mb-4">Go online to start receiving ride requests</p>
+                <button id="go-online-btn" class="w-full bg-blue-500 text-white rounded-lg py-3 font-medium">
+                    Go Online
+                </button>
+            </div>
+        </div>
+
+        <!-- Online Status Card -->
+        <div id="driver-online-card" class="bg-white rounded-lg shadow-md p-4 mx-4 absolute bottom-4 left-0 right-0 hidden">
+            <div class="mb-3 pb-3 border-b border-gray-200">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                        <span class="font-medium">Online</span>
+                    </div>
+                    <div class="text-gray-500 text-sm">
+                        <i class="fas fa-clock mr-1"></i>
+                        <span>4h 23m</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="text-center">
+                        <div class="text-lg font-semibold">5</div>
+                        <div class="text-xs text-gray-500">Trips</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-lg font-semibold">KES 1,250</div>
+                        <div class="text-xs text-gray-500">Earnings</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-lg font-semibold">24 km</div>
+                        <div class="text-xs text-gray-500">Distance</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between">
+                <button class="flex-1 mr-2 border border-blue-500 text-blue-500 rounded-lg py-2">
+                    <i class="fas fa-chart-bar mr-2"></i>
+                    Today's Summary
+                </button>
+                <button class="flex-1 bg-blue-500 text-white rounded-lg py-2">
+                    <i class="fas fa-map-marked-alt mr-2"></i>
+                    Navigate
+                </button>
+            </div>
+        </div>
+
+        <!-- New Ride Request Card -->
+        <div id="new-ride-request" class="bg-white rounded-lg shadow-lg p-4 mx-4 absolute top-20 left-0 right-0 hidden">
+            <div class="flex justify-between items-center mb-3 pb-2 border-b border-gray-200">
+                <div class="font-semibold text-lg">New Ride Request</div>
+                <div class="text-gray-500 flex items-center">
+                    <i class="fas fa-clock mr-1"></i>
+                    <span class="countdown">15s</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center mb-3">
+                <div class="mr-3">
+                    <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden">
+                        <img src="https://cdn.pixabay.com/photo/2017/08/06/15/13/woman-2593366_1280.jpg" alt="Rider" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-medium">Jane Doe</h4>
+                    <div class="flex items-center">
+                        <div class="text-yellow-400 text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-xs text-gray-500 ml-1">5.0</span>
+                    </div>
+                </div>
+                <div class="ml-auto bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded">
+                    <i class="fas fa-route mr-1"></i>
+                    <span>3.5 km away</span>
+                </div>
+            </div>
+            
+            <div class="bg-gray-100 rounded-lg p-3 mb-4">
+                <div class="flex items-center mb-2">
+                    <div class="mr-3">
+                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                        <div class="w-0.5 h-10 bg-gray-300 mx-auto my-1"></div>
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-sm mb-2">
+                            <div class="font-medium">Pickup</div>
+                            <div class="text-gray-600">Westlands Mall, Nairobi</div>
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-medium">Dropoff</div>
+                            <div class="text-gray-600">Riverside Drive, Nairobi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-between mb-4">
+                <div>
+                    <div class="text-sm text-gray-500">Trip Fare</div>
+                    <div class="font-medium text-lg">KES 250</div>
+                </div>
+                <div>
+                    <div class="text-sm text-gray-500">Distance</div>
+                    <div class="font-medium">7.2 km</div>
+                </div>
+                <div>
+                    <div class="text-sm text-gray-500">Est. Time</div>
+                    <div class="font-medium">22 mins</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar mb-4">
+                <div class="progress-bar-fill" style="width: 100%"></div>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button id="decline-ride-btn" class="flex-1 border border-gray-300 text-gray-700 rounded-lg py-2 font-medium">
+                    Decline
+                </button>
+                <button id="accept-ride-btn" class="flex-1 bg-blue-500 text-white rounded-lg py-2 font-medium">
+                    Accept
+                </button>
+            </div>
+        </div>
+
+        <!-- Ride in Progress -->
+        <div id="ride-in-progress" class="bg-white rounded-lg shadow-lg p-4 mx-4 absolute bottom-4 left-0 right-0 hidden">
+            <div class="mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center">
+                        <div class="mr-3">
+                            <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                                <img src="https://cdn.pixabay.com/photo/2017/08/06/15/13/woman-2593366_1280.jpg" alt="Rider" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Jane Doe</h4>
+                            <div class="text-sm text-gray-500">Westlands Mall</div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-phone text-blue-500"></i>
+                        </button>
+                        <button class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                            <i class="fas fa-comment text-blue-500"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="ride-pickup" class="mb-3">
+                <div class="text-center mb-3">
+                    <h3 class="font-medium">Pickup your rider</h3>
+                    <p class="text-sm text-gray-500">Arriving in 3 minutes</p>
+                </div>
+                
+                <div class="bg-gray-100 rounded-lg p-3 mb-4">
+                    <div class="flex items-center">
+                        <div class="mr-3">
+                            <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-sm">
+                                <div class="text-gray-600">Westlands Mall, Nairobi</div>
+                            </div>
+                        </div>
+                        <button class="text-blue-500">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button id="cancel-pickup-btn" class="flex-1 border border-red-500 text-red-500 rounded-lg py-2 font-medium">
+                        Cancel
+                    </button>
+                    <button id="arrived-pickup-btn" class="flex-1 bg-blue-500 text-white rounded-lg py-2 font-medium">
+                        I've Arrived
+                    </button>
+                </div>
+            </div>
+            
+            <div id="ride-dropoff" class="mb-3 hidden">
+                <div class="text-center mb-3">
+                    <h3 class="font-medium">Drop off your rider</h3>
+                    <p class="text-sm text-gray-500">Drive to destination - 7.2 km</p>
+                </div>
+                
+                <div class="bg-gray-100 rounded-lg p-3 mb-4">
+                    <div class="flex items-center">
+                        <div class="mr-3">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-sm">
+                                <div class="text-gray-600">Riverside Drive, Nairobi</div>
+                            </div>
+                        </div>
+                        <button class="text-blue-500">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button class="flex-1 border border-gray-300 text-gray-700 rounded-lg py-2 font-medium">
+                        Issue Report
+                    </button>
+                    <button id="complete-ride-btn" class="flex-1 bg-green-500 text-white rounded-lg py-2 font-medium">
+                        Complete Ride
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ride Complete Card -->
+        <div id="ride-complete" class="bg-white rounded-lg shadow-lg p-4 mx-4 absolute bottom-4 left-0 right-0 hidden">
+            <div class="text-center mb-4">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-medium">Trip Completed</h3>
+            </div>
+            
+            <div class="bg-gray-100 rounded-lg p-4 mb-4">
+                <div class="flex justify-between items-center mb-2">
+                    <div class="text-gray-500 text-sm">Fare earned</div>
+                    <div class="font-semibold text-xl">KES 250</div>
+                </div>
+                
+                <div class="text-xs text-gray-500 mb-3">Trip breakdown</div>
+                
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <div>Base fare</div>
+                        <div>KES 100</div>
+                    </div>
+                    <div class="flex justify-between">
+                        <div>Distance (7.2 km)</div>
+                        <div>KES 144</div>
+                    </div>
+                    <div class="flex justify-between">
+                        <div>Time (22 mins)</div>
+                        <div>KES 22</div>
+                    </div>
+                    <div class="flex justify-between border-t border-gray-300 pt-1">
+                        <div>Platform fee</div>
+                        <div>-KES 16</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="done-trip-btn" class="w-full bg-blue-500 text-white rounded-lg py-3 font-medium">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Portal -->
+    <div id="admin-portal" class="hidden">
+        <!-- Admin Sidebar -->
+        <div class="flex h-screen overflow-hidden bg-gray-100">
+            <div class="bg-dark-color text-white w-64 flex-shrink-0">
+                <div class="p-4 border-b border-gray-700">
+                    <h1 class="font-bold text-xl">MotoLink Admin</h1>
+                </div>
+                
+                <nav class="mt-4">
+                    <ul>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 bg-blue-600">
+                                <i class="fas fa-tachometer-alt w-6"></i>
+                                <span class="ml-2">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-users w-6"></i>
+                                <span class="ml-2">Users</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-motorcycle w-6"></i>
+                                <span class="ml-2">Drivers</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-route w-6"></i>
+                                <span class="ml-2">Rides</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-money-bill-wave w-6"></i>
+                                <span class="ml-2">Payments</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-tag w-6"></i>
+                                <span class="ml-2">Promotions</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-map-marked-alt w-6"></i>
+                                <span class="ml-2">Zones</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-chart-line w-6"></i>
+                                <span class="ml-2">Reports</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" class="flex items-center px-4 py-3 hover:bg-gray-800">
+                                <i class="fas fa-cog w-6"></i>
+                                <span class="ml-2">Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 overflow-y-auto">
+                <!-- Top Bar -->
+                <div class="bg-white shadow px-6 py-3 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <button class="mr-4">
+                            <i class="fas fa-bars text-gray-600"></i>
+                        </button>
+                        <h2 class="text-lg font-medium">Dashboard</h2>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="relative mr-4">
+                            <input type="text" placeholder="Search..." class="pl-8 pr-4 py-1 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                        </div>
+                        <div class="relative mr-4">
+                            <button class="relative">
+                                <i class="fas fa-bell text-gray-600"></i>
+                                <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-xs">5</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-gray-300 overflow-hidden mr-2">
+                                <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png" alt="Admin" class="w-full h-full object-cover">
+                            </div>
+                            <span class="font-medium">Admin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white rounded-lg shadow-md p-4 stat-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-gray-500 text-sm">Total Rides</h3>
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-route text-blue-500"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-bold mb-1">3,245</div>
+                            <div class="text-sm">
+                                <span class="text-green-500">+12%</span>
+                                <span class="text-gray-500">from last month</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-4 stat-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-gray-500 text-sm">Active Drivers</h3>
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i class="fas fa-motorcycle text-green-500"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-bold mb-1">287</div>
+                            <div class="text-sm">
+                                <span class="text-green-500">+5%</span>
+                                <span class="text-gray-500">from yesterday</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-4 stat-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-gray-500 text-sm">Revenue</h3>
+                                <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
+                                    <i class="fas fa-money-bill-wave text-yellow-500"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-bold mb-1">KES 253,860</div>
+                            <div class="text-sm">
+                                <span class="text-green-500">+8%</span>
+                                <span class="text-gray-500">from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-md p-4 stat-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-gray-500 text-sm">New Users</h3>
+                                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <i class="fas fa-user-plus text-purple-500"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-bold mb-1">145</div>
+                            <div class="text-sm">
+                                <span class="text-red-500">-3%</span>
+                                <span class="text-gray-500">from last week</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <!-- Live Map -->
+                        <div class="bg-white rounded-lg shadow-md p-4 col-span-2">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-medium text-gray-700">Live Map</h3>
+                                <div class="flex items-center">
+                                    <span class="inline-block w-3 h-3 rounded-full bg-blue-500 mr-1"></span>
+                                    <span class="text-sm text-gray-500 mr-4">Riders</span>
+                                    <span class="inline-block w-3 h-3 rounded-full bg-green-500 mr-1"></span>
+                                    <span class="text-sm text-gray-500">Drivers</span>
+                                </div>
+                            </div>
+                            <div id="admin-map" class="h-64 rounded-lg bg-gray-200"></div>
+                        </div>
+                        
+                        <!-- Pending Verifications -->
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <h3 class="font-medium text-gray-700 mb-4">Pending Driver Verifications</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="mr-3">
+                                        <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                                            <img src="https://cdn.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg" alt="Driver" class="w-full h-full object-cover">
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium">John Kamau</h4>
+                                        <p class="text-xs text-gray-500">Applied 2 days ago</p>
+                                    </div>
+                                    <button class="px-3 py-1 bg-blue-500 text-white rounded-md text-xs">
+                                        Review
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="mr-3">
+                                        <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                                            <img src="https://cdn.pixabay.com/photo/2017/08/01/01/33/beanie-2562646_1280.jpg" alt="Driver" class="w-full h-full object-cover">
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium">Michael Omondi</h4>
+                                        <p class="text-xs text-gray-500">Applied 3 days ago</p>
+                                    </div>
+                                    <button class="px-3 py-1 bg-blue-500 text-white rounded-md text-xs">
+                                        Review
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="mr-3">
+                                        <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                                            <img src="https://cdn.pixabay.com/photo/2017/02/16/23/10/smile-2072907_1280.jpg" alt="Driver" class="w-full h-full object-cover">
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium">Sarah Wanjiku</h4>
+                                        <p class="text-xs text-gray-500">Applied 3 days ago</p>
+                                    </div>
+                                    <button class="px-3 py-1 bg-blue-500 text-white rounded-md text-xs">
+                                        Review
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="mr-3">
+                                        <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                                            <img src="https://cdn.pixabay.com/photo/2018/02/16/14/38/portrait-3157821_1280.jpg" alt="Driver" class="w-full h-full object-cover">
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium">David Maina</h4>
+                                        <p class="text-xs text-gray-500">Applied 4 days ago</p>
+                                    </div>
+                                    <button class="px-3 py-1 bg-blue-500 text-white rounded-md text-xs">
+                                        Review
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="mt-4 text-blue-500 text-sm flex items-center">
+                                View all
+                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <!-- Recent Rides -->
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-medium text-gray-700">Recent Rides</h3>
+                                <div class="flex space-x-2">
+                                    <button class="px-3 py-1 text-sm border border-gray-300 rounded-md">Today</button>
+                                    <button class="px-3 py-1 text-sm bg-blue-50 text-blue-600 border border-blue-200 rounded-md">All</button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full">
+                                    <thead>
+                                        <tr class="text-left text-xs text-gray-500 border-b border-gray-200">
+                                            <th class="pb-2 font-medium">ID</th>
+                                            <th class="pb-2 font-medium">Rider</th>
+                                            <th class="pb-2 font-medium">Driver</th>
+                                            <th class="pb-2 font-medium">Amount</th>
+                                            <th class="pb-2 font-medium">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 text-sm">#12345</td>
+                                            <td class="py-2 text-sm">Jane Doe</td>
+                                            <td class="py-2 text-sm">Samuel M.</td>
+                                            <td class="py-2 text-sm">KES 250</td>
+                                            <td class="py-2 text-sm">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Completed</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 text-sm">#12344</td>
+                                            <td class="py-2 text-sm">John K.</td>
+                                            <td class="py-2 text-sm">David N.</td>
+                                            <td class="py-2 text-sm">KES 180</td>
+                                            <td class="py-2 text-sm">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Completed</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 text-sm">#12343</td>
+                                            <td class="py-2 text-sm">Mary W.</td>
+                                            <td class="py-2 text-sm">Joseph O.</td>
+                                            <td class="py-2 text-sm">KES 350</td>
+                                            <td class="py-2 text-sm">
+                                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">In Progress</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b border-gray-100">
+                                            <td class="py-2 text-sm">#12342</td>
+                                            <td class="py-2 text-sm">Peter N.</td>
+                                            <td class="py-2 text-sm">Michael W.</td>
+                                            <td class="py-2 text-sm">KES 200</td>
+                                            <td class="py-2 text-sm">
+                                                <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Cancelled</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 text-sm">#12341</td>
+                                            <td class="py-2 text-sm">Sarah K.</td>
+                                            <td class="py-2 text-sm">Paul M.</td>
+                                            <td class="py-2 text-sm">KES 290</td>
+                                            <td class="py-2 text-sm">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Completed</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="mt-4 text-blue-500 text-sm flex items-center">
+                                View all rides
+                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Recent Reports -->
+                        <div class="bg-white rounded-lg shadow-md p-4">
+                            <h3 class="font-medium text-gray-700 mb-4">Recent Reports</h3>
+                            <div class="space-y-3">
+                                <div class="border border-gray-200 rounded-lg p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <h4 class="font-medium">Safety Concern</h4>
+                                        <span class="text-xs text-red-500 font-medium">High Priority</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mb-2">Rider reported that driver was driving too fast and not following traffic rules.</p>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-gray-500">Reported by: Jane Doe</span>
+                                        <span class="text-gray-500">12 min ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <h4 class="font-medium">Payment Issue</h4>
+                                        <span class="text-xs text-yellow-500 font-medium">Medium Priority</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mb-2">Driver reports that payment was not received for trip #12340.</p>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-gray-500">Reported by: Michael W.</span>
+                                        <span class="text-gray-500">1 hour ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border border-gray-200 rounded-lg p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <h4 class="font-medium">App Issue</h4>
+                                        <span class="text-xs text-blue-500 font-medium">Low Priority</span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 mb-2">Multiple users reporting that the app crashes when selecting a destination.</p>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-gray-500">Reported by: System</span>
+                                        <span class="text-gray-500">5 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="mt-4 text-blue-500 text-sm flex items-center">
+                                View all reports
+                                <i class="fas fa-chevron-right ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/mapbox-gl@2.13.0/dist/mapbox-gl.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    
+    <!-- App Script -->
+    <script id="app-script">
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide splash screen after 2 seconds
+            setTimeout(function() {
+                document.querySelector('.splash-screen').classList.add('hidden');
+                document.querySelector('#login-screen').classList.remove('hidden');
+            }, 2000);
+
+            // Initialize notifications
+            const notyf = new Notyf({
+                duration: 3000,
+                position: {
+                    x: 'right',
+                    y: 'top',
+                }
+            });
+
+            // Store user role
+            let userRole = null;
+
+            // Login Screen functionality
+            const requestOtpBtn = document.getElementById('request-otp-btn');
+            const verifyOtpBtn = document.getElementById('verify-otp-btn');
+            const otpContainer = document.getElementById('otp-container');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const phoneInput = document.getElementById('phone');
+            const roleSelect = document.getElementById('role');
+
+            // OTP input handling
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    if (this.value.length === 1) {
+                        if (index < otpInputs.length - 1) {
+                            otpInputs[index + 1].focus();
+                        }
+                    }
+                });
+
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && !this.value && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+
+            // Request OTP button click
+            requestOtpBtn.addEventListener('click', function() {
+                // Validate phone number
+                if (!phoneInput.value || phoneInput.value.length < 9) {
+                    notyf.error('Please enter a valid phone number');
+                    return;
+                }
+
+                // Show OTP inputs
+                otpContainer.classList.remove('hidden');
+                requestOtpBtn.classList.add('hidden');
+                verifyOtpBtn.classList.remove('hidden');
+                
+                // Clear previous OTP if any
+                otpInputs.forEach(input => input.value = '');
+                
+                // Focus on first OTP input
+                otpInputs[0].focus();
+                
+                notyf.success('OTP sent to your phone');
+            });
+
+            // Verify OTP button click
+            verifyOtpBtn.addEventListener('click', function() {
+                // Check if all OTP inputs are filled
+                let otpComplete = true;
+                otpInputs.forEach(input => {
+                    if (!input.value) {
+                        otpComplete = false;
+                    }
+                });
+
+                if (!otpComplete) {
+                    notyf.error('Please enter the complete OTP');
+                    return;
+                }
+
+                // Store user role
+                userRole = roleSelect.value;
+
+                // Hide login screen
+                document.querySelector('#login-screen').classList.add('hidden');
+
+                // Show appropriate portal based on role
+                if (userRole === 'rider') {
+                    document.querySelector('#rider-portal').classList.remove('hidden');
+                    initRiderPortal();
+                } else if (userRole === 'driver') {
+                    document.querySelector('#driver-portal').classList.remove('hidden');
+                    initDriverPortal();
+                } else if (userRole === 'admin') {
+                    document.querySelector('#admin-portal').classList.remove('hidden');
+                    initAdminPortal();
+                }
+
+                notyf.success('Login successful');
+            });
+
+            // Initialize the Rider Portal
+            function initRiderPortal() {
+                // Menu toggle
+                const menuToggle = document.getElementById('rider-menu-toggle');
+                const navMenu = document.getElementById('rider-nav-menu');
+                const overlay = document.createElement('div');
+                overlay.classList.add('fixed', 'inset-0', 'bg-black', 'bg-opacity-50', 'z-40', 'hidden');
+                document.body.appendChild(overlay);
+
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.add('active');
+                    overlay.classList.remove('hidden');
+                });
+
+                overlay.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    overlay.classList.add('hidden');
+                });
+
+                // Logout
+                const logoutBtn = document.getElementById('rider-logout-btn');
+                logoutBtn.addEventListener('click', function() {
+                    document.querySelector('#rider-portal').classList.add('hidden');
+                    document.querySelector('#login-screen').classList.remove('hidden');
+                    navMenu.classList.remove('active');
+                    overlay.classList.add('hidden');
+                    userRole = null;
+                });
+
+                // Initialize map
+                mapboxgl.accessToken = 'pk.eyJ1IjoiZXhhbXBsZXVzZXIiLCJhIjoiY2xwemRjdXJmMHEzNDJpcXN6ZnpzZDBjdyJ9.mY0Z1E9GgnXnO5Gnnt_Y8g';
+                const map = new mapboxgl.Map({
+                    container: 'rider-map',
+                    style: 'mapbox://styles/mapbox/streets-v11',
+                    center: [36.8219, -1.2921], // Nairobi
+                    zoom: 13
+                });
+
+                // Add user location marker
+                map.on('load', function() {
+                    // Add user marker
+                    new mapboxgl.Marker({
+                        color: '#3B82F6'
+                    })
+                    .setLngLat([36.8219, -1.2921])
+                    .addTo(map);
+
+                    // Add nearby driver markers
+                    const drivers = [
+                        { lng: 36.8250, lat: -1.2940 },
+                        { lng: 36.8180, lat: -1.2890 },
+                        { lng: 36.8300, lat: -1.2950 }
+                    ];
+
+                    drivers.forEach(driver => {
+                        new mapboxgl.Marker({
+                            color: '#10B981'
+                        })
+                        .setLngLat([driver.lng, driver.lat])
+                        .addTo(map);
+                    });
+                });
+
+                // Destination input
+                const destinationInput = document.getElementById('destination-input');
+                const rideTypes = document.getElementById('ride-types');
+                const savedPlaces = document.getElementById('saved-places');
+
+                destinationInput.addEventListener('focus', function() {
+                    // Simulate showing search results
+                    setTimeout(() => {
+                        savedPlaces.classList.add('hidden');
+                        rideTypes.classList.remove('hidden');
+                    }, 500);
+                });
+
+                // Request ride button
+                const requestRideBtn = document.getElementById('request-ride-btn');
+                const findingDrivers = document.getElementById('finding-drivers');
+                const driverFound = document.getElementById('driver-found');
+
+                requestRideBtn.addEventListener('click', function() {
+                    rideTypes.classList.add('hidden');
+                    findingDrivers.classList.remove('hidden');
+                    
+                    // Simulate finding a driver
+                    setTimeout(() => {
+                        findingDrivers.classList.add('hidden');
+                        driverFound.classList.remove('hidden');
+                        document.getElementById('rider-sos-btn').classList.remove('hidden');
+                    }, 3000);
+                });
+
+                // Chat with driver
+                const chatWithDriverBtn = document.getElementById('chat-with-driver-btn');
+                const chatModal = document.getElementById('chat-modal');
+                const closeChatBtn = document.getElementById('close-chat-btn');
+
+                chatWithDriverBtn.addEventListener('click', function() {
+                    chatModal.classList.add('active');
+                });
+
+                closeChatBtn.addEventListener('click', function() {
+                    chatModal.classList.remove('active');
+                });
+
+                // Cancel ride
+                const cancelRideBtn = document.getElementById('cancel-ride-btn');
+                const cancelRideModal = document.getElementById('cancel-ride-modal');
+                const cancelRideBackBtn = document.getElementById('cancel-ride-back-btn');
+                const confirmCancelRideBtn = document.getElementById('confirm-cancel-ride-btn');
+
+                cancelRideBtn.addEventListener('click', function() {
+                    cancelRideModal.classList.add('active');
+                });
+
+                cancelRideBackBtn.addEventListener('click', function() {
+                    cancelRideModal.classList.remove('active');
+                });
+
+                confirmCancelRideBtn.addEventListener('click', function() {
+                    cancelRideModal.classList.remove('active');
+                    driverFound.classList.add('hidden');
+                    savedPlaces.classList.remove('hidden');
+                    document.getElementById('rider-sos-btn').classList.add('hidden');
+                    notyf.success('Ride cancelled successfully');
+                });
+
+                // Ride type selection
+                const rideTypeCards = document.querySelectorAll('.ride-type');
+                rideTypeCards.forEach(card => {
+                    card.addEventListener('click', function() {
+                        rideTypeCards.forEach(c => c.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+
+                // SOS Button
+                const sosBtn = document.getElementById('rider-sos-btn');
+                sosBtn.addEventListener('click', function() {
+                    notyf.error('Emergency alert sent! Help is on the way.');
+                });
+            }
+
+            // Initialize the Driver Portal
+            function initDriverPortal() {
+                // Menu toggle
+                const menuToggle = document.getElementById('driver-menu-toggle');
+                const navMenu = document.getElementById('driver-nav-menu');
+                const overlay = document.createElement('div');
+                overlay.classList.add('fixed', 'inset-0', 'bg-black', 'bg-opacity-50', 'z-40', 'hidden');
+                document.body.appendChild(overlay);
+
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.add('active');
+                    overlay.classList.remove('hidden');
+                });
+
+                overlay.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    overlay.classList.add('hidden');
+                });
+
+                // Logout
+                const logoutBtn = document.getElementById('driver-logout-btn');
+                logoutBtn.addEventListener('click', function() {
+                    document.querySelector('#driver-portal').classList.add('hidden');
+                    document.querySelector('#login-screen').classList.remove('hidden');
+                    navMenu.classList.remove('active');
+                    overlay.classList.add('hidden');
+                    userRole = null;
+                });
+
+                // Initialize map
+                mapboxgl.accessToken = 'pk.eyJ1IjoiZXhhbXBsZXVzZXIiLCJhIjoiY2xwemRjdXJmMHEzNDJpcXN6ZnpzZDBjdyJ9.mY0Z1E9GgnXnO5Gnnt_Y8g';
+                const map = new mapboxgl.Map({
+                    container: 'driver-map',
+                    style: 'mapbox://styles/mapbox/streets-v11',
+                    center: [36.8219, -1.2921], // Nairobi
+                    zoom: 13
+                });
+
+                // Add driver location marker
+                map.on('load', function() {
+                    // Add driver marker
+                    new mapboxgl.Marker({
+                        color: '#10B981'
+                    })
+                    .setLngLat([36.8219, -1.2921])
+                    .addTo(map);
+                });
+
+                // Online/Offline toggle
+                const onlineToggle = document.getElementById('driver-online-toggle');
+                const offlineCard = document.getElementById('driver-offline-card');
+                const onlineCard = document.getElementById('driver-online-card');
+                const goOnlineBtn = document.getElementById('go-online-btn');
+
+                goOnlineBtn.addEventListener('click', function() {
+                    onlineToggle.checked = true;
+                    offlineCard.classList.add('hidden');
+                    onlineCard.classList.remove('hidden');
+                    
+                    // Simulate receiving a ride request after some time
+                    setTimeout(() => {
+                        document.getElementById('new-ride-request').classList.remove('hidden');
+                        onlineCard.classList.add('hidden');
+                        
+                        // Start countdown
+                        let countdown = 15;
+                        const countdownEl = document.querySelector('.countdown');
+                        const progressBar = document.querySelector('.progress-bar-fill');
+                        
+                        const countdownInterval = setInterval(() => {
+                            countdown--;
+                            countdownEl.textContent = countdown + 's';
+                            progressBar.style.width = (countdown / 15 * 100) + '%';
+                            
+                            if (countdown <= 0) {
+                                clearInterval(countdownInterval);
+                                document.getElementById('new-ride-request').classList.add('hidden');
+                                onlineCard.classList.remove('hidden');
+                            }
+                        }, 1000);
+                    }, 5000);
+                });
+
+                onlineToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        offlineCard.classList.add('hidden');
+                        onlineCard.classList.remove('hidden');
+                    } else {
+                        offlineCard.classList.remove('hidden');
+                        onlineCard.classList.add('hidden');
+                        document.getElementById('new-ride-request').classList.add('hidden');
+                        document.getElementById('ride-in-progress').classList.add('hidden');
+                        document.getElementById('ride-complete').classList.add('hidden');
+                    }
+                });
+
+                // Accept/Decline ride
+                const acceptRideBtn = document.getElementById('accept-ride-btn');
+                const declineRideBtn = document.getElementById('decline-ride-btn');
+                const rideInProgress = document.getElementById('ride-in-progress');
+                const ridePickup = document.getElementById('ride-pickup');
+                const rideDropoff = document.getElementById('ride-dropoff');
+
+                acceptRideBtn.addEventListener('click', function() {
+                    document.getElementById('new-ride-request').classList.add('hidden');
+                    rideInProgress.classList.remove('hidden');
+                    notyf.success('Ride accepted!');
+                });
+
+                declineRideBtn.addEventListener('click', function() {
+                    document.getElementById('new-ride-request').classList.add('hidden');
+                    onlineCard.classList.remove('hidden');
+                    notyf.info('Ride declined');
+                });
+
+                // Arrived at pickup
+                const arrivedPickupBtn = document.getElementById('arrived-pickup-btn');
+                arrivedPickupBtn.addEventListener('click', function() {
+                    ridePickup.classList.add('hidden');
+                    rideDropoff.classList.remove('hidden');
+                    notyf.success('Pickup confirmed!');
+                });
+
+                // Complete ride
+                const completeRideBtn = document.getElementById('complete-ride-btn');
+                const rideComplete = document.getElementById('ride-complete');
+                
+                completeRideBtn.addEventListener('click', function() {
+                    rideInProgress.classList.add('hidden');
+                    rideComplete.classList.remove('hidden');
+                    notyf.success('Ride completed successfully!');
+                });
+
+                // Done button on trip completion
+                const doneTripBtn = document.getElementById('done-trip-btn');
+                doneTripBtn.addEventListener('click', function() {
+                    rideComplete.classList.add('hidden');
+                    onlineCard.classList.remove('hidden');
+                });
+
+                // Cancel pickup
+                const cancelPickupBtn = document.getElementById('cancel-pickup-btn');
+                cancelPickupBtn.addEventListener('click', function() {
+                    rideInProgress.classList.add('hidden');
+                    onlineCard.classList.remove('hidden');
+                    notyf.error('Ride cancelled');
+                });
+            }
+
+            // Initialize the Admin Portal
+            function initAdminPortal() {
+                // Initialize map
+                mapboxgl.accessToken = 'pk.eyJ1IjoiZXhhbXBsZXVzZXIiLCJhIjoiY2xwemRjdXJmMHEzNDJpcXN6ZnpzZDBjdyJ9.mY0Z1E9GgnXnO5Gnnt_Y8g';
+                const adminMap = new mapboxgl.Map({
+                    container: 'admin-map',
+                    style: 'mapbox://styles/mapbox/streets-v11',
+                    center: [36.8219, -1.2921], // Nairobi
+                    zoom: 11
+                });
+
+                // Add markers to the map
+                adminMap.on('load', function() {
+                    // Add driver markers (green)
+                    const drivers = [
+                        { lng: 36.8250, lat: -1.2940 },
+                        { lng: 36.8180, lat: -1.2890 },
+                        { lng: 36.8300, lat: -1.2950 },
+                        { lng: 36.8100, lat: -1.2850 },
+                        { lng: 36.8400, lat: -1.3050 }
+                    ];
+
+                    drivers.forEach(driver => {
+                        new mapboxgl.Marker({
+                            color: '#10B981'
+                        })
+                        .setLngLat([driver.lng, driver.lat])
+                        .addTo(adminMap);
+                    });
+
+                    // Add rider markers (blue)
+                    const riders = [
+                        { lng: 36.8219, lat: -1.2921 },
+                        { lng: 36.8350, lat: -1.2900 },
+                        { lng: 36.8150, lat: -1.3000 }
+                    ];
+
+                    riders.forEach(rider => {
+                        new mapboxgl.Marker({
+                            color: '#3B82F6'
+                        })
+                        .setLngLat([rider.lng, rider.lat])
+                        .addTo(adminMap);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
